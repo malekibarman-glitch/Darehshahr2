@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<title>دره‌شهر | بازی حکمرانی و تجارت</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2a43;--line:#2b3d59;--text:#eef4ff;--muted:#a9bad3;--gold:#e9bd62;--green:#57c99a;--red:#f07878;--blue:#77b7f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1d3556 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{padding:24px 18px 18px;border-bottom:1px solid var(--line);background:#0d1728dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,36px);margin:0;color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;color:var(--muted);font-size:12px}
+main{padding:22px 0 60px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px #0002}
+.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}
+h2{font-size:18px;margin:0 0 12px;color:#f6d991}h3{font-size:15px;margin:0 0 8px;color:#d9e7fa}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:20px}
+button,input,select{font:inherit}button{border:1px solid #456184;background:#203956;color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.18)}button.primary{background:#9b742d;border-color:#c49b4d;color:#fff}button.good{background:#176449;border-color:#278a65}button.danger{background:#632e38;border-color:#914553}button:disabled{opacity:.45;cursor:not-allowed}
+input,select{width:100%;background:#0c1728;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;margin:4px 0 10px}
+label{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted);font-size:12px}.big{font-size:24px;font-weight:bold;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-weight:normal}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tabs button.active{background:#9b742d;border-color:#d6aa54}
+.panel{display:none}.panel.active{display:block}.notice{padding:10px 12px;background:#1a2b43;border-right:3px solid var(--gold);border-radius:8px;color:#dce8f8;font-size:13px;margin:10px 0}
+.log{max-height:230px;overflow:auto;padding:0 18px 0 0;margin:0}.log li{padding:5px 0;border-bottom:1px solid #263750;color:#c5d3e7;font-size:12px}
+.country{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#253c58;color:#b9d9ff}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:20px}
+@media(max-width:760px){.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.stats{grid-template-columns:repeat(2,1fr)}header{position:static}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div><h1>🏛️ دره‌شهر</h1><div class="sub">بازی حکمرانی، پارلمان و تجارت بین کشورها</div></div><div class="row" style="flex:0 1 auto"><span class="pill" id="turnPill">دور ۱</span><span class="pill" id="syncPill">حالت محلی</span></div></div></header>
+<main class="wrap">
+<div class="grid">
+<section class="card span12">
+ <div class="top"><div><h2>وضعیت کشور</h2><div class="muted">در هر دور تصمیم بگیرید، بودجه را مدیریت کنید و با کشورها تجارت کنید.</div></div><button class="primary" id="nextTurn">پایان دور و رفتن به دور بعد ←</button></div>
+ <div class="stats" style="margin-top:14px">
+  <div class="stat"><small>خزانه ملی</small><strong id="money">۱۲۰۰</strong><small>میلیون واحد پول</small></div>
+  <div class="stat"><small>جمعیت</small><strong id="population">۵٫۰</strong><small>میلیون نفر</small></div>
+  <div class="stat"><small>رضایت عمومی</small><strong id="approval">۶۵٪</strong><small>از ۱۰۰</small></div>
+  <div class="stat"><small>ثبات کشور</small><strong id="stability">۷۵٪</strong><small>از ۱۰۰</small></div>
+ </div>
+ <div class="notice" id="statusMsg">دولت موقت تشکیل شده است. پارلمان و کابینه را تنظیم کنید.</div>
+</section>
+<section class="card span8">
+ <h2>نهادهای حکومتی</h2>
+ <div class="tabs">
+  <button class="active" data-tab="pres">ریاست‌جمهوری</button><button data-tab="parl">پارلمان</button><button data-tab="cab">وزارتخانه‌ها</button><button data-tab="trade">تجارت خارجی</button><button data-tab="world">کشورها</button>
+ </div>
+ <div class="panel active" id="pres">
+  <h3>ریاست‌جمهوری</h3><div class="row"><div><label>نام رئیس‌جمهور</label><input id="presidentName" value="رئیس‌جمهور دره‌شهر"></div><div><label>دوره ریاست‌جمهوری (دور بازی)</label><select id="presTerm"><option value="8">۸ دور</option><option value="12">۱۲ دور</option><option value="16">۱۶ دور</option></select></div></div>
+  <button id="savePresident" class="good">ثبت مشخصات رئیس‌جمهور</button>
+  <p class="muted" id="presInfo">رئیس‌جمهور مسئول اداره دولت و پیشنهاد بودجه است.</p>
+ </div>
+ <div class="panel" id="parl">
+  <h3>پارلمان دره‌شهر</h3><div class="row"><div><label>تعداد کرسی‌ها</label><select id="seats"><option>9</option><option selected>15</option><option>21</option><option>31</option><option>51</option></select></div><div><label>حد نصاب تصویب قانون</label><select id="quorum"><option value="50">اکثریت ساده</option><option value="66">دو سوم</option></select></div></div>
+  <button id="makeParliament" class="good">تشکیل / بازتنظیم پارلمان</button>
+  <div id="parliamentInfo" class="notice">پارلمان هنوز به‌صورت رسمی تشکیل نشده است.</div>
+  <h3>لایحه بودجه پیشنهادی</h3><p class="muted">با تصویب بودجه، درآمد و هزینه دور بعد تغییر می‌کند.</p>
+  <div class="row"><button id="budgetYes">رأی موافق</button><button id="budgetNo" class="danger">رأی مخالف</button></div><div id="voteResult" class="muted"></div>
+ </div>
+ <div class="panel" id="cab">
+  <h3>کابینه چهاروزارتی</h3><p class="muted">برای ساده ماندن بازی، چهار وزارتخانه اصلی داریم. هر وزارتخانه یک سیاست فعال دارد.</p>
+  <div id="ministries"></div>
+  <button id="applyPolicies" class="good">اجرای سیاست‌های کابینه</button>
+ </div>
+ <div class="panel" id="trade">
+  <h3>بازار بین‌المللی</h3><p class="muted">مقدار خرید یا فروش را وارد کنید. معاملات در پایان همان لحظه از خزانه و انبار کم یا اضافه می‌شوند.</p>
+  <div class="row"><div><label>کشور طرف معامله</label><select id="tradeCountry"></select></div><div><label>منبع</label><select id="tradeGood"><option value="oil">نفت</option><option value="wheat">گندم</option><option value="steel">فولاد</option></select></div></div>
+  <div class="row"><div><label>نوع معامله</label><select id="tradeType"><option value="buy">خرید از کشور</option><option value="sell">فروش به کشور</option></select></div><div><label>مقدار</label><input id="tradeAmount" type="number" min="1" value="10"></div></div>
+  <button id="doTrade" class="primary">انجام معامله</button><div id="tradeInfo" class="muted"></div>
+  <h3 style="margin-top:18px">انبار منابع ملی</h3><div id="inventory"></div>
+ </div>
+ <div class="panel" id="world"><h3>کشورهای جهان</h3><div id="countries"></div></div>
+</section>
+<section class="card span4">
+ <h2>رویدادها و گزارش‌ها</h2><ul class="log" id="eventLog"><li>بازی آغاز شد؛ به دره‌شهر خوش آمدید.</li></ul>
+ <div class="notice">نکته: در نسخه فعلی، کشورهای دیگر با هوش مصنوعی ساده اداره می‌شوند و در هر دور بر اساس وضعیت بازار تصمیم می‌گیرند.</div>
+</section>
+<section class="card span6">
+ <h2>تنظیمات بازی و بازیکنان</h2>
+ <label>نام بازیکن اول</label><input id="p1" value="بازیکن اول">
+ <label>نام بازیکن دوم</label><input id="p2" value="بازیکن دوم">
+ <label>بازیکن فعال</label><select id="activePlayer"><option value="0">بازیکن اول</option><option value="1">بازیکن دوم</option></select>
+ <button id="savePlayers">ذخیره بازیکنان</button>
+ <div class="notice">این نسخه نوبتی است: بازیکنان می‌توانند با یک دستگاه بازی کنند. برای بازی از دو دستگاه، اتصال ابری را در بخش بعد تنظیم کنید.</div>
+</section>
+<section class="card span6">
+ <h2>اتصال آنلاین (JSONBin)</h2>
+ <p class="muted">برای همگام‌سازی دو دستگاه، یک Bin بسازید و شناسه و کلید دسترسی محدود آن را اینجا وارد کنید.</p>
+ <label>شناسه Bin</label><input id="binId" placeholder="مثلاً 65f...">
+ <label>کلید دسترسی محدود (نه Master Key)</label><input id="accessKey" type="password" placeholder="$2a$10$...">
+ <div class="row"><button id="connectCloud" class="good">اتصال و بارگذاری</button><button id="pushCloud">ارسال وضعیت</button></div>
+ <div id="cloudInfo" class="muted">هنوز به فضای ابری متصل نیستید.</div>
+ <p class="muted">کلید را در مخزن عمومی GitHub قرار ندهید. اطلاعات این بخش فقط در مرورگر همین دستگاه نگهداری می‌شود.</p>
+</section>
+<section class="card span12">
+ <h2>راهنمای سریع</h2>
+ <div class="row"><div><b>۱.</b> پارلمان را با تعداد کرسی دلخواه تشکیل دهید.</div><div><b>۲.</b> رئیس‌جمهور و سیاست‌های وزارتخانه‌ها را تعیین کنید.</div><div><b>۳.</b> با کشورها خریدوفروش کنید.</div><div><b>۴.</b> پایان دور را بزنید تا درآمد، هزینه و رویدادها اعمال شوند.</div></div>
+</section>
+</div>
+</main><footer>دره‌شهر · نسخه آزمایشی ۰٫۱ · ذخیره خودکار روی همین دستگاه</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const goods={oil:{name:'نفت',price:8},wheat:{name:'گندم',price:3},steel:{name:'فولاد',price:6}};
+const defaultState=()=>({turn:1,money:1200,population:5,approval:65,stability:75,president:'رئیس‌جمهور دره‌شهر',presTerm:8,seats:15,quorum:50,parliament:false,inventory:{oil:100,wheat:160,steel:70},players:['بازیکن اول','بازیکن دوم'],active:0,ministries:{economy:'balanced',foreign:'trade',interior:'services',defense:'standard'},countries:[
+{id:'sahand',name:'ساهاوند',money:900,inventory:{oil:70,wheat:130,steel:40},relation:60},
+{id:'mehran',name:'مهرگان',money:1100,inventory:{oil:140,wheat:50,steel:90},relation:50},
+{id:'navid',name:'نویدستان',money:700,inventory:{oil:40,wheat:180,steel:30},relation:45}],log:['کشور دره‌شهر تأسیس شد.','دولت موقت آغاز به کار کرد.']});
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem('darehshahr-save'))||defaultState()}catch{return defaultState()}}
+function save(){localStorage.setItem('darehshahr-save',JSON.stringify(state));render()}
+function log(s){state.log.unshift('دور '+fa(state.turn)+': '+s);state.log=state.log.slice(0,35)}
+function render(){
+$('turnPill').textContent='دور '+fa(state.turn);$('money').textContent=fa(state.money);$('population').textContent=fa(state.population.toFixed(1));$('approval').textContent=fa(state.approval)+'٪';$('stability').textContent=fa(state.stability)+'٪';
+$('presidentName').value=state.president;$('presTerm').value=state.presTerm;$('seats').value=state.seats;$('quorum').value=state.quorum;
+$('parliamentInfo').textContent=state.parliament?`پارلمان با ${fa(state.seats)} کرسی تشکیل شده است. حد نصاب تصویب: ${fa(state.quorum)}٪.`:'پارلمان هنوز به‌صورت رسمی تشکیل نشده است.';
+$('p1').value=state.players[0];$('p2').value=state.players[1];$('activePlayer').value=state.active;
+$('eventLog').innerHTML=state.log.map(x=>'<li>'+esc(x)+'</li>').join('');
+$('inventory').innerHTML=Object.keys(goods).map(k=>`<div class="country"><span>${goods[k].name}</span><b>${fa(state.inventory[k])} واحد</b></div>`).join('');
+$('countries').innerHTML=state.countries.map(c=>`<div class="country"><div><b>${c.name}</b><div class="muted">روابط دیپلماتیک: ${fa(c.relation)}٪</div></div><span class="tag">کشور مستقل</span></div>`).join('');
+$('tradeCountry').innerHTML=state.countries.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+$('ministries').innerHTML=[
+['economy','وزارت اقتصاد',[['balanced','بودجه متعادل'],['growth','سرمایه‌گذاری و رشد'],['tax','افزایش مالیات']]],
+['foreign','وزارت امور خارجه',[['trade','گسترش تجارت'],['neutral','بی‌طرفی'],['diplomacy','دیپلماسی فعال']]],
+['interior','وزارت کشور',[['services','خدمات عمومی'],['infrastructure','زیرساخت'],['saving','کاهش هزینه‌ها']]],
+['defense','وزارت دفاع',[['standard','آمادگی استاندارد'],['research','پژوهش و فناوری'],['saving','کاهش هزینه دفاعی']]]
+].map(([key,title,opts])=>`<div class="country"><div style="flex:1"><b>${title}</b><select data-ministry="${key}">${opts.map(([v,t])=>`<option value="${v}" ${state.ministries[key]===v?'selected':''}>${t}</option>`).join('')}</select></div></div>`).join('');
+$('syncPill').textContent=cloud?'آنلاین متصل':'حالت محلی';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let cloud=false,binId='',accessKey='';
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+$('savePresident').onclick=()=>{state.president=$('presidentName').value.trim()||'رئیس‌جمهور';state.presTerm=+$('presTerm').value;log('مشخصات رئیس‌جمهور ثبت شد.');save()};
+$('makeParliament').onclick=()=>{state.seats=+$('seats').value;state.quorum=+$('quorum').value;state.parliament=true;log('پارلمان با '+state.seats+' کرسی تشکیل شد.');save()};
+function vote(yes){if(!state.parliament){$('voteResult').textContent='ابتدا پارلمان را تشکیل دهید.';return}let votes=Math.floor(state.seats*(yes?.72:.38));let pct=Math.round(votes/state.seats*100);let passed=pct>=state.quorum&&yes;$('voteResult').textContent=`${fa(votes)} رأی موافق از ${fa(state.seats)} کرسی؛ ${passed?'لایحه تصویب شد.':'لایحه تصویب نشد.'}`;if(passed){state.money+=100;log('پارلمان بودجه پیشنهادی را تصویب کرد؛ ۱۰۰ میلیون واحد درآمد پیش‌بینی‌شده اضافه شد.')}else log('لایحه بودجه در پارلمان رد شد.');save()}
+$('budgetYes').onclick=()=>vote(true);$('budgetNo').onclick=()=>vote(false);
+$('applyPolicies').onclick=()=>{document.querySelectorAll('[data-ministry]').forEach(s=>state.ministries[s.dataset.ministry]=s.value);log('سیاست‌های جدید کابینه اعمال شد.');state.approval=Math.min(100,state.approval+2);save()};
+$('savePlayers').onclick=()=>{state.players=[$('p1').value||'بازیکن اول',$('p2').value||'بازیکن دوم'];state.active=+$('activePlayer').value;log('تنظیمات بازیکنان ذخیره شد.');save()};
+$('doTrade').onclick=()=>{let c=state.countries.find(x=>x.id===$('tradeCountry').value),g=$('tradeGood').value,amount=Math.floor(+$('tradeAmount').value),type=$('tradeType').value;if(!c||!Number.isFinite(amount)||amount<1||amount>10000){$('tradeInfo').textContent='مقدار واردشده معتبر نیست.';return}let price=goods[g].price*(type==='buy'?1.12:.88),total=Math.round(price*amount);if(type==='buy'){if(c.inventory[g]<amount||state.money<total){$('tradeInfo').textContent='موجودی کشور طرف معامله یا خزانه کافی نیست.';return}c.inventory[g]-=amount;state.inventory[g]+=amount;state.money-=total;c.money+=total}else{if(state.inventory[g]<amount){$('tradeInfo').textContent='موجودی انبار ملی کافی نیست.';return}state.inventory[g]-=amount;c.inventory[g]+=amount;state.money+=total;c.money-=total}c.relation=Math.min(100,c.relation+1);$('tradeInfo').textContent=`معامله انجام شد: ${fa(amount)} واحد ${goods[g].name}، مبلغ ${fa(total)} میلیون واحد پول.`;log((type==='buy'?'خرید':'فروش')+' '+amount+' واحد '+goods[g].name+' با '+c.name);save()};
+function nextTurn(){
+ let tax=state.ministries.economy==='tax'?170:120,expense=90;
+ if(state.ministries.economy==='growth')expense+=65;
+ if(state.ministries.interior==='infrastructure')expense+=55;
+ if(state.ministries.interior==='saving')expense-=25;
+ if(state.ministries.defense==='saving')expense-=20;
+ if(state.ministries.defense==='research')expense+=35;
+ state.money+=tax-expense;
+ if(state.ministries.interior==='services')state.approval+=2;
+ if(state.ministries.economy==='tax')state.approval-=3;
+ if(state.ministries.economy==='growth')state.approval+=2;
+ if(state.money<0){state.stability-=8;state.approval-=5;log('کسری بودجه باعث کاهش ثبات شد.')}
+ state.countries.forEach(c=>{let g=['oil','wheat','steel'][Math.floor(Math.random()*3)];c.inventory[g]=Math.max(0,c.inventory[g]+(Math.random()<.5?8:-5));if(state.ministries.foreign==='trade')c.relation=Math.min(100,c.relation+1)});
+ if(state.ministries.foreign==='diplomacy')state.countries.forEach(c=>c.relation=Math.min(100,c.relation+3));
+ if(state.ministries.economy==='growth')state.population=+(state.population+.05).toFixed(2);
+ state.approval=Math.max(0,Math.min(100,state.approval));state.stability=Math.max(0,Math.min(100,state.stability));
+ state.turn++;log(`درآمد ${fa(tax)} و هزینه ${fa(expense)} میلیون واحد پول ثبت شد.`);
+ if(state.turn%4===0){let ev=Math.random();if(ev<.33){state.money-=60;log('رویداد: تعمیرات پیش‌بینی‌نشده زیرساخت‌ها ۶۰ میلیون هزینه داشت.')}else if(ev<.66){state.money+=80;log('رویداد: افزایش تقاضای صادراتی ۸۰ میلیون درآمد ایجاد کرد.')}else{state.approval+=3;log('رویداد: جشنواره ملی رضایت عمومی را افزایش داد.')}}
+ save();
+}
+$('nextTurn').onclick=()=>{nextTurn();if(cloud)push()};
+async function requestBin(method,body){let url='https://api.jsonbin.io/v3/b/'+encodeURIComponent(binId);let res=await fetch(url,{method,headers:{'Content-Type':'application/json','X-Access-Key':accessKey,'X-Bin-Versioning':'false'},...(body?{body:JSON.stringify(body)}:{})});if(!res.ok)throw new Error('HTTP '+res.status+' - '+(await res.text()).slice(0,180));return res.json()}
+async function push(){try{await requestBin('PUT',state);$('cloudInfo').textContent='وضعیت بازی در فضای ابری ذخیره شد.'}catch(e){$('cloudInfo').textContent='خطا در ارسال: '+e.message}}
+$('connectCloud').onclick=async()=>{binId=$('binId').value.trim();accessKey=$('accessKey').value.trim();if(!binId||!accessKey){$('cloudInfo').textContent='شناسه Bin و کلید دسترسی را وارد کنید.';return}try{let data=await requestBin('GET');if(data.record&&data.record.turn){state=data.record;save()}cloud=true;localStorage.setItem('dareh-cloud-id',binId);localStorage.setItem('dareh-cloud-key',accessKey);$('cloudInfo').textContent='اتصال موفق بود؛ وضعیت بازی دریافت شد.';render()}catch(e){$('cloudInfo').textContent='اتصال ناموفق: '+e.message+' — شناسه و مجوز کلید را بررسی کنید.'}};
+$('pushCloud').onclick=()=>{binId=$('binId').value.trim();accessKey=$('accessKey').value.trim();if(!binId||!accessKey){$('cloudInfo').textContent='ابتدا شناسه و کلید را وارد کنید.';return}cloud=true;push();render()};
+(function(){let id=localStorage.getItem('dareh-cloud-id'),key=localStorage.getItem('dareh-cloud-key');if(id)$('binId').value=id;if(key)$('accessKey').value=key})();
+render();
+</script>
+</body></html>
